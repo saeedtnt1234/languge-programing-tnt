@@ -1,0 +1,73 @@
+# =======================
+# 🔰 تست همه قابلیت‌های زبان TNT
+# =======================
+
+# --- وارد کردن کتابخانه ---
+saeed_import sample_lib as sl
+tnt_from sample_lib saeed_import greet
+
+# --- تعریف متغیر ---
+tnt name = tnt_input("Enter your name: ")
+tnt age = int(tnt_input("Enter your age: "))
+tnt city = "Tehran"
+
+tntprint("Hello", name, "from", city)
+tntprint("Next year you will be", age + 1)
+
+# --- شرط‌ها ---
+tnt_if age < 18:
+    tntprint("You are a teenager.")
+tnt_elif age < 40:
+    tntprint("You are an adult.")
+tnt_else:
+    tntprint("You are experienced.")
+
+# --- حلقه for ---
+tnt_for i in range(3):
+    tntprint("For Loop count:", i)
+    tnt_if i == 1:
+        continue
+    tnt_if i == 2:
+        break
+
+# --- حلقه while ---
+tnt counter = 0
+saeed_while counter < 2:
+    tntprint("While Loop:", counter)
+    counter = counter + 1
+
+# --- تابع ---
+tntFunc add_numbers(a, b):
+    tnt_try:
+        tnt result = a + b
+        tntprint("Sum:", result)
+    tnt_chatch Exception as e:
+        tntprint("Error in add_numbers:", e)
+
+add_numbers(10, 5)
+
+# --- کلاس ---
+saeed_class Person:
+    tntFunc __init__(self, name, age):
+        self.name = name
+        self.age = age
+
+    tntFunc show(self):
+        tntprint("Person:", self.name, "-", self.age)
+
+p = Person("Ali", 30)
+p.show()
+
+# --- تست ورودی کتابخانه ---
+greet(name)
+
+# --- عملیات فایل و پوشه ---
+tnt_mkdir("test_folder")
+tnt_touch("test_folder/test.txt")
+tnt_ls("test_folder")
+tnt_mv("test_folder/test.txt", "test_folder/renamed.txt")
+tnt_cp("test_folder/renamed.txt", "test_folder/copy.txt")
+tnt_rm("test_folder/copy.txt")
+tnt_rmdir("test_folder", recursive=True)
+
+tntprint("✅ All TNT tests finished successfully.")
